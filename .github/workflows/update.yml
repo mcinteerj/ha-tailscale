@@ -1,0 +1,16 @@
+name: New Tailscale
+on:
+  schedule: [{ cron: "17 15 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 make.py update
+      - run: |
+          git diff --quiet && exit 0
+          for a in tailscale_a tailscale_b; do docker build -t $a $a; docker run --rm --entrypoint tailscaled $a --version; done
+          git -c user.name=update -c user.email=update@users.noreply.github.com commit -qam "Tailscale update"
+          git push

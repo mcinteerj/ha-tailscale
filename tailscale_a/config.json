@@ -1,0 +1,13 @@
+{
+  "name": "Tailscale A",
+  "version": "1.106.6.1",
+  "slug": "tailscale_a",
+  "description": "Tailscale on one tailnet. Takes an update first.",
+  "url": "https://github.com/mcinteerj/ha-tailscale",
+  "arch": ["amd64", "aarch64"],
+  "startup": "services",
+  "boot": "auto",
+  "host_network": true,
+  "options": { "hostname": "homeassistant-a", "exit_node": true, "routes": [] },
+  "schema": { "hostname": "match(^[a-z0-9]([a-z0-9-]*[a-z0-9])?$)", "exit_node": "bool", "routes": ["str"] }
+}
