@@ -22,6 +22,13 @@ up() {
   ts up --reset --timeout=15s --accept-dns=false --accept-routes=false --hostname="$(opt .hostname)" \
     --advertise-exit-node="$(opt .exit_node)" --advertise-routes="$(opt '.routes | join(",")')" 2>&1
 }
+# https://<name>.<tailnet>.ts.net, on the tailnet only, to a plain http port of this machine. Passed on as TCP, so
+# Home Assistant sees an ordinary connection and needs no trusted proxy. The tailnet must have HTTPS certificates on.
+serve() {
+  p=$(opt '.https_port // 0')
+  ts serve reset
+  [ "$p" = 0 ] || ts serve --bg --tls-terminated-tcp=443 "tcp://127.0.0.1:$p" 2>&1
+}
 echo "Tailscale $(tailscale version | head -n 1), as $(opt .hostname)"
 up | grep -v '^$'
 
@@ -29,7 +36,7 @@ last="" bad=0 link=""
 while kill -0 $PID 2>/dev/null; do
   s=$(state)
   if [ -z "$s" ]; then bad=$((bad+1)); [ $bad -ge 4 ] && { echo "tailscaled stopped answering"; kill $PID; exit 1; }; else bad=0; fi
-  if [ -n "$s" ] && [ "$s" != "$last" ]; then echo "$(date '+%F %T') $s $(ts ip -4 2>/dev/null)"; last=$s; fi
+  if [ -n "$s" ] && [ "$s" != "$last" ]; then echo "$(date '+%F %T') $s $(ts ip -4 2>/dev/null)"; last=$s; [ "$s" = Running ] && serve; fi
   if [ "$s" = NeedsLogin ]; then
     l=$(ts status --json --peers=false | jq -r '.AuthURL // empty')
     if [ -z "$l" ]; then up >/dev/null; elif [ "$l" != "$link" ]; then echo "Sign in here: $l"; link=$l; fi

@@ -1,4 +1,4 @@
 {
-  "tailscale_a": {"name": "Tailscale A", "host": "homeassistant-a", "desc": "Tailscale on one tailnet. Takes an update first.", "tailscale": "1.106.6", "build": 1, "since": "2026-12-23"},
-  "tailscale_b": {"name": "Tailscale B", "host": "homeassistant-b", "desc": "Tailscale on another tailnet. Takes an update once A has run it for five days.", "tailscale": "1.106.6", "build": 1, "since": "2026-12-23"}
+  "tailscale_a": {"name": "Tailscale A", "host": "homeassistant-a", "desc": "Tailscale on one tailnet. Takes an update first.", "tailscale": "1.106.6", "build": 2, "since": "2026-12-23"},
+  "tailscale_b": {"name": "Tailscale B", "host": "homeassistant-b", "desc": "Tailscale on another tailnet. Takes an update once A has run it for five days.", "tailscale": "1.106.6", "build": 2, "since": "2026-12-23"}
 }
